@@ -1,0 +1,5 @@
+=== Portfolio Report ===
+AAPL | Qty: 12 | Buy: 120.0 | Market: 180 | Value: 2160 | P/L: 720.0
+GOOG | Qty: 1 | Buy: 123.0 | Market: 130 | Value: 130 | P/L: 7.0
+
+Total Investment: 2290
