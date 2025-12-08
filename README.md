@@ -30,7 +30,7 @@ loops, strings, lists, random, conditionals
 
 💹 2. Stock Portfolio Tracker
 
-A program that calculates the total investment value using fixed stock prices and user-entered quantities.
+A program that calculates the total investment value using fixed stock prices and user-entered quantities and also give the save option for history and CSV and TXT.
 
 Features
 
