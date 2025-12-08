@@ -10,22 +10,17 @@ Task No.	Project Name	Description
 2️⃣	Stock Portfolio Tracker	Calculates total stock investment using predefined prices
 3️⃣	Email Extraction Automation	Extracts all email addresses from a text file using regex
 4️⃣	Basic Rule-Based Chatbot	Simple chatbot with predefined responses
-🧩 1. Hangman Game
 
+💹 1. Hangman Game
 A classic console-based Hangman game where the player must guess a random word within 6 incorrect attempts.
 
-Highlights
+Features
 
 Random word selection
-
 Tracks used letters
-
 Reveals correct positions
-
 Win/Lose detection
-
 Concepts Used
-
 loops, strings, lists, random, conditionals
 
 💹 2. Stock Portfolio Tracker
@@ -35,47 +30,32 @@ A program that calculates the total investment value using fixed stock prices an
 Features
 
 User enters stock names & quantities
-
 Hardcoded price dictionary
-
 Automatic calculation
-
 Saves results to a portfolio.txt file
-
 Concepts Used
-
 dictionary, input/output, arithmetic, file handling
 
-🛠️ 3. Email Extraction Automation Script
+💹 3. Email Extraction Automation Script
 
 A Python script that automates the extraction of email addresses from a text file.
 
 Features
 
 Reads data from an input file
-
 Uses regex to detect emails
-
 Stores extracted emails in a new file
-
 Concepts Used
-
 regex (re), file handling, automation
 
-🤖 4. Basic Chatbot
+💹 4. Basic Chatbot
 
 A simple rule-based chatbot that responds to a few predefined user messages.
-
 Supported Commands
-
 “hello”
-
 “how are you”
-
 “bye”
-
 Concepts Used
-
 functions, loops, if-elif, string processing
 
 📁 Project Structure
