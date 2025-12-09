@@ -15,7 +15,7 @@ portfolio = []
 total_investment = 0
 total_quantity = 0
 
-# Initialize total profit and loss
+# Track overall profit and loss for the summary
 total_profit = 0
 total_loss = 0
 
@@ -60,15 +60,14 @@ for i in range(n):
         "Loss": loss 
     })
     
-    # Update portfolio totals
     total_investment += investment
     total_quantity += quantity
     total_profit += profit
-    total_loss += loss 
+    total_loss += loss # total loss in negative value
 
 print("\n=== Portfolio Summary ===")
 for item in portfolio:
-    # Use abs() for printing the Loss to show it as a positive number in the message
+    # Use abs() for printing the Loss to show it as a positive number in the report
     loss_display = abs(item['Loss']) 
     
     print(f"""
@@ -84,7 +83,7 @@ Loss: ${loss_display:.2f}
 print(f"Total Shares Bought: {total_quantity}")
 print(f"Total Investment Value: ${total_investment:.2f}")
 print(f"Overall Total Profit: ${total_profit:.2f}")
-print(f"Overall Total Loss: ${abs(total_loss):.2f}") # Display overall loss as positive
+print(f"Overall Total Loss: ${abs(total_loss):.2f}") # now loss will display in positive value
 
 # Save File Option
 print("\nDo you want to save the report?")
@@ -93,7 +92,6 @@ print("2. Save as CSV")
 print("3. No")
 choice = input("Enter your choice: ")
 
-# --- TXT FILE SAVING UPDATED ---
 if choice == "1":
     with open("portfolio_report.txt", "w") as f:
         f.write("=== Portfolio Report ===\n")
@@ -108,7 +106,7 @@ if choice == "1":
                 f"Value: {item['Investment Value']:.2f} | Profit: {item['Profit']:.2f} | Loss: {loss_display:.2f}\n"
             )
         f.write(f"\nTotal Investment: {total_investment:.2f}\n")
-    print("📄 Report saved as portfolio_report.txt")
+    print("Report saved as portfolio_report.txt")
 
 elif choice == "2":
     with open("portfolio_report.csv", "w", newline="") as file:
@@ -126,7 +124,7 @@ elif choice == "2":
                 item['Profit'],
                 loss_display 
             ])
-    print("📊 Report saved as portfolio_report.csv")
+    print("Report saved as portfolio_report.csv")
 
 else:
     print("✔ No file saved.")
