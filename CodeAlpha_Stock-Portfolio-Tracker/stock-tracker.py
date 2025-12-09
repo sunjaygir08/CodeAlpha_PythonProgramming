@@ -29,7 +29,7 @@ for i in range(n):
     name = input("\nEnter stock symbol: ").upper()
 
     if name not in stock_prices:
-        print("❌ Invalid stock symbol! Try again.")
+        print("Invalid stock symbol! Try again.")
         continue
 
     # Input validation moved inside the loop for resilience
@@ -37,20 +37,18 @@ for i in range(n):
         quantity = int(input("Enter quantity: "))
         buy_price = float(input("Enter your purchase price per share: "))
     except ValueError:
-        print("❌ Invalid quantity or price entered. Skipping this entry.")
+        print("Invalid quantity or price entered. Skipping this entry.")
         continue
 
     market_price = stock_prices[name]
     investment = market_price * quantity
     
-    # --- MODIFIED CALCULATION START ---
-    
-    # Calculate the total gain/loss
+    # Calculate the total gain
     total_gain_loss = (market_price - buy_price) * quantity
     
-    # Determine Profit (non-negative) and Loss (non-positive) separately
+    # Determine Profit and Loss separately
     profit = total_gain_loss if total_gain_loss > 0 else 0
-    loss = total_gain_loss if total_gain_loss < 0 else 0 # Loss remains negative
+    loss = total_gain_loss if total_gain_loss < 0 else 0 
     
     portfolio.append({
         "Stock": name,
@@ -58,22 +56,18 @@ for i in range(n):
         "Buy Price": buy_price,
         "Market Price": market_price,
         "Investment Value": investment,
-        # Storing Profit and Loss separately
         "Profit": profit, 
         "Loss": loss 
     })
     
-    # Update portfolio totals
     total_investment += investment
     total_quantity += quantity
     total_profit += profit
-    total_loss += loss # total_loss accumulates the negative values
-
-# --- SUMMARY PRINTING UPDATED ---
+    total_loss += loss # total loss in negative value
 
 print("\n=== Portfolio Summary ===")
 for item in portfolio:
-    # Use abs() for printing the Loss to show it as a positive number in the summary
+    # Use abs() for printing the Loss to show it as a positive number in the report
     loss_display = abs(item['Loss']) 
     
     print(f"""
@@ -89,7 +83,7 @@ Loss: ${loss_display:.2f}
 print(f"Total Shares Bought: {total_quantity}")
 print(f"Total Investment Value: ${total_investment:.2f}")
 print(f"Overall Total Profit: ${total_profit:.2f}")
-print(f"Overall Total Loss: ${abs(total_loss):.2f}") # Display overall loss as positive
+print(f"Overall Total Loss: ${abs(total_loss):.2f}") # now loss will display in positive value
 
 # Save File Option
 print("\nDo you want to save the report?")
@@ -98,7 +92,6 @@ print("2. Save as CSV")
 print("3. No")
 choice = input("Enter your choice: ")
 
-# --- TXT FILE SAVING UPDATED ---
 if choice == "1":
     with open("portfolio_report.txt", "w") as f:
         f.write("=== Portfolio Report ===\n")
@@ -113,13 +106,11 @@ if choice == "1":
                 f"Value: {item['Investment Value']:.2f} | Profit: {item['Profit']:.2f} | Loss: {loss_display:.2f}\n"
             )
         f.write(f"\nTotal Investment: {total_investment:.2f}\n")
-    print("📄 Report saved as portfolio_report.txt")
+    print("Report saved as portfolio_report.txt")
 
-# --- CSV FILE SAVING UPDATED ---
 elif choice == "2":
     with open("portfolio_report.csv", "w", newline="") as file:
         writer = csv.writer(file)
-        # Updated header row
         writer.writerow(["Stock", "Quantity", "Buy Price", "Market Price", "Investment Value", "Profit", "Loss"]) 
         for item in portfolio:
             # Use abs() for CSV loss column to show a positive value
@@ -133,7 +124,7 @@ elif choice == "2":
                 item['Profit'],
                 loss_display 
             ])
-    print("📊 Report saved as portfolio_report.csv")
+    print("Report saved as portfolio_report.csv")
 
 else:
     print("✔ No file saved.")
